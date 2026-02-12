@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-space: #1a1a2e;
+            --soft-purple: #9d4edd;
+            --neon-purple: #c77dff;
+            --star-color: #ffffff;
+            --success-glow: #72efdd;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            font-family: 'Press Start 2P', cursive;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        /* Star Background Animation */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .card {
+            background: rgba(45, 0, 78, 0.4);
+            backdrop-filter: blur(12px);
+            padding: 3rem;
+            border-radius: 40px;
+            border: 4px solid var(--soft-purple);
+            box-shadow: 0 0 30px rgba(157, 78, 221, 0.5);
+            text-align: center;
+            max-width: 85%;
+            z-index: 10;
+            transition: all 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #main-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid var(--neon-purple);
+            object-fit: cover;
+            margin-bottom: 25px;
+            box-shadow: 0 0 20px var(--neon-purple);
+        }
+
+        #victory-img {
+            width: 200px;
+            height: auto;
+            border-radius: 20px;
+            margin-top: 10px;
+            border: 3px solid var(--success-glow);
+            box-shadow: 0 0 15px var(--success-glow);
+            opacity: 0;
+            display: none;
+            transition: opacity 2s ease-in-out;
+        }
+
+        /* New Download Button Style */
+        #download-container {
+            margin-top: 25px;
+            opacity: 0;
+            display: none;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .download-btn {
+            background-color: var(--success-glow);
+            color: #1a1a2e;
+            text-decoration: none;
+            padding: 15px 20px;
+            border-radius: 15px;
+            font-size: 0.6rem;
+            display: inline-block;
+            box-shadow: 0 0 10px var(--success-glow);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            color: white;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px var(--soft-purple);
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+        }
+
+        button {
+            padding: 18px 28px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #yesBtn {
+            background-color: var(--soft-purple);
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #4a4e69;
+            color: #9a8c98;
+            position: relative;
+        }
+
+        .celebrate-text {
+            color: var(--success-glow);
+            text-shadow: 0 0 10px var(--success-glow);
+            animation: bounce 0.5s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-container" id="stars"></div>
+
+    <audio id="victoryMusic">
+        <source src="music ni don.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card" id="ui-card">
+        <img src="ignorar.jpg" class="main-img" id="main-img">
+        
+        <h1 id="questionText">WILL YOU BE<br>MY VALENTINE?</h1>
+
+        <img src="JMD rizz.jpg" id="victory-img" alt="Happy Memory">
+
+        <div id="download-container">
+            <a href="your-file-name.pdf" download class="download-btn">
+                [ DOWNLOAD SCHEDULE]
+            </a>
+        </div>
+        
+        <div class="btn-container" id="controls">
+            <button id="yesBtn" onclick="celebrate()">YES</button>
+            <button id="noBtn" onclick="moveNo()">NO</button>
+        </div>
+    </div>
+
+    <script>
+        // Generate Random Stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            starsContainer.appendChild(star);
+        }
+
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const vicImg = document.getElementById('victory-img');
+        const dlContainer = document.getElementById('download-container');
+        const music = document.getElementById('victoryMusic');
+        let scale = 1;
+
+        function moveNo() {
+            noBtn.style.position = 'fixed';
+            const x = Math.random() * (window.innerWidth - 150) + 75;
+            const y = Math.random() * (window.innerHeight - 100) + 50;
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            scale += 0.3;
+            yesBtn.style.transform = `scale(${scale})`;
+        }
+
+        function celebrate() {
+            music.play();
+            document.getElementById('questionText').innerHTML = "HELL YEAH! <br>BAKBAKAN NAAA!!";
+            document.getElementById('questionText').classList.add('celebrate-text');
+            document.getElementById('controls').style.display = 'none';
+            
+            // 1. Show and fade in image
+            vicImg.style.display = 'inline-block';
+            setTimeout(() => {
+                vicImg.style.opacity = '1';
+            }, 100);
+
+            // 2. Fade in download button after image starts fading (1.5s delay)
+            setTimeout(() => {
+                dlContainer.style.display = 'block';
+                setTimeout(() => {
+                    dlContainer.style.opacity = '1';
+                }, 100);
+            }, 1500);
+
+            document.getElementById('ui-card').style.borderColor = "var(--success-glow)";
+            document.getElementById('ui-card').style.boxShadow = "0 0 50px var(--success-glow)";
+        }
+    </script>
+</body>
+</html>
